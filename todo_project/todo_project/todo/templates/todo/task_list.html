@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Smart To-Do App</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+{% load static %}
+<link rel="stylesheet" href="{% static 'style.css' %}">
+
+<div class="todo-container">
+    <h2>Smart To-Do List</h2>
+
+    <form method="POST" class="todo-form">
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Task title" required>
+        <select name="priority">
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+        </select>
+        <input type="date" name="due_date" required>
+        <button>Add Task</button>
+    </form>
+
+    <div class="todo-list">
+        {% for task in tasks %}
+        <div class="todo-item 
+            priority-{{ task.priority|lower }}
+            {% if task.completed %}completed{% endif %}
+            {% if task.due_date < today and not task.completed %}overdue{% endif %}">
+            
+            <span>{{ task.title }} ({{ task.priority }})</span>
+
+            {% if not task.completed %}
+            <a href="/complete/{{ task.id }}/">✔</a>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+
+
+</body>
+</html>
